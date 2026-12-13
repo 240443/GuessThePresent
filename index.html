@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hádej dárek 🎁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header>
+      <h1>Hádej dárek</h1>
+      <p class="progress" id="progress"></p>
+    </header>
+
+    <!-- Nápověda dne + předchozí nápovědy -->
+    <section class="card">
+      <h2>Aktuální nápověda</h2>
+      <p class="today-clue" id="today-clue">…</p>
+      <ul class="past-clues" id="past-clues"></ul>
+    </section>
+
+    <!-- Objevené stopy: šedé "?" se po trefě zazelenají -->
+    <section class="card">
+      <h2>Objevené stopy</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <!-- Hádání -->
+    <section class="card">
+      <form id="guess-form">
+        <input id="guess-input" autocomplete="off" maxlength="60" placeholder="Tvůj tip…">
+        <button type="submit" id="guess-button">Hádat</button>
+      </form>
+      <p class="hint">Napiš jedno slovo, nebo rovnou celý název dárku.</p>
+      <div class="attempts" id="attempts"></div>
+      <p class="next" id="next"></p>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <ul class="history" id="history"></ul>
+    </section>
+
+    <!-- Výhra / odhalení – zobrazí se až na konci -->
+    <section class="card win hidden" id="win">
+      <p class="win-emoji">🎉</p>
+      <h3 id="win-title"></h3>
+      <p id="win-text"></p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

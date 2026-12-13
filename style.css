@@ -1,0 +1,174 @@
+:root {
+  --bg: #0f2a22;
+  --card: #f6f1e7;
+  --ink: #1d2b26;
+  --muted: #6b7a73;
+  --line: #e2dccd;
+  --accent: #b8322a;
+  --green: #2e8b57;
+  --gold: #d9a94e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 48px;
+  background: radial-gradient(circle at 20% 0%, #1f4d3f, var(--bg) 60%);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Hlavička ---------- */
+header { text-align: center; color: var(--card); }
+h1 {
+  font-family: "Fraunces", serif;
+  font-size: 2.4rem;
+  margin: 8px 0 4px;
+}
+.progress { margin: 0; color: var(--gold); font-weight: 600; }
+
+/* ---------- Karty ---------- */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Nápovědy ---------- */
+.today-clue {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-family: "Fraunces", serif;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+.past-clues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.past-clues li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ebe3d2;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.past-clues li b { color: var(--ink); font-weight: 600; }
+
+/* ---------- Dlaždice se stopami ---------- */
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile {
+  min-width: 56px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  background: var(--line);
+  color: #a49c8a;
+}
+.tile.found { background: var(--green); color: #fff; }
+.tile.pop { animation: pop .5s ease; }
+@keyframes pop {
+  0%   { transform: scale(.6); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Formulář ---------- */
+form { display: flex; gap: 8px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid #d8cfbd;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+input:focus { outline: none; border-color: var(--accent); }
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled, input:disabled { opacity: .5; cursor: not-allowed; }
+.hint { margin: 8px 0 0; font-size: .8rem; color: var(--muted); }
+
+/* ---------- Pokusy, odezva, historie ---------- */
+.attempts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.dot.used { background: #d8cfbd; }
+
+.next {
+  margin: 10px 0 0;
+  font-size: .9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums; /* číslice stejně široké, odpočet neposkakuje */
+}
+.next b { color: var(--ink); }
+
+.feedback { min-height: 1.4em; margin: 12px 0 0; font-weight: 600; }
+.feedback.good { color: var(--green); }
+.feedback.bad  { color: var(--accent); }
+.feedback.info { color: var(--muted); }
+
+.history {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.history li {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+/* ---------- Výhra ---------- */
+.win { text-align: center; }
+.win-emoji { font-size: 3rem; margin: 0; }
+.win h3 { font-family: "Fraunces", serif; font-size: 1.8rem; margin: 8px 0; }
+.win p { margin: 0; }
+
+.hidden { display: none; }
