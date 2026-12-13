@@ -15,8 +15,8 @@ const PUZZLE = {
   //
   //   TESTOVÁNÍ:     startTime: "auto", periodMinutes: 1
   //   OSTRÝ PROVOZ:  startTime: "2026-12-14T07:00:00+01:00", periodMinutes: 24 * 60
- startTime: "2026-12-14T07:00:00+01:00",
-periodMinutes: 24 * 60,
+  startTime: "2026-12-13T07:00:00+01:00",
+  periodMinutes: 24 * 60,
 
   maxAttemptsPerPeriod: 3,
 
@@ -30,15 +30,27 @@ periodMinutes: 24 * 60,
   // Většina nápověd přímo odpovídá nějaké stopě (citron -> Citrus, fancy -> Niche...),
   // Voňavka, Sklo a Novellista se musí odvodit.
   keywords: [
-    { id: "vonavka",    label: "Voňavka",    stems: ["vonav", "parfem", "vune", "vonn", "toaletn", "kolinsk", "edp", "edt"] },
-    { id: "kuze",       label: "Kůže",       stems: ["kuz", "pokozk", "zapest"] },
-    { id: "niche",      label: "Niche",      stems: ["niche", "nisov", "fancy", "luxus"] },
-    { id: "citrus",     label: "Citrus",     stems: ["citrus", "citron", "mandarin", "bergamot", "grep", "pomeranc", "limet"] },
-    { id: "sklo",       label: "Sklo",       stems: ["sklo", "sklen", "flakon", "lahev", "lahv"] },
-    { id: "svezi",      label: "Svěží",      stems: ["svez", "osvez", "fresh"] },
-    { id: "italie",     label: "Itálie",     stems: ["ital", "amalf", "sicil"] },
-    { id: "afera",      label: "Aféra",      stems: ["afer", "affair", "romanek", "milenec", "nevera"] },
-    { id: "roman",      label: "Román",      stems: ["roman", "kniha", "spisovat", "novela", "goethe", "basen", "mignon"] },
+    // --- co to je ---
+    { id: "vonavka",    label: "Voňavka",    stems: ["vonav", "parfem", "vune", "vonn", "toaletn", "kolinsk", "edp", "edt", "kosmet", "sprej"] },
+    { id: "kuze",       label: "Kůže",       stems: ["kuz", "pokozk", "zapest", "telo"] },
+    { id: "sklo",       label: "Sklo",       stems: ["sklo", "sklen", "flakon", "lahev", "lahv", "kristal"] },
+    { id: "niche",      label: "Niche",      stems: ["niche", "nisov", "fancy", "luxus", "exkluziv", "premi", "elegan"] },
+    { id: "unisex",     label: "Unisex",     stems: ["unisex", "neutral"] },
+    // --- jak voní (tóny parfému) ---
+    { id: "citrus",     label: "Citrus",     stems: ["citrus", "citron", "mandarin", "bergamot", "grep", "pomeranc", "limet", "kysel"] },
+    { id: "svezi",      label: "Svěží",      stems: ["svez", "osvez", "fresh", "lehk", "vzdusn"] },
+    { id: "kvetiny",    label: "Květiny",    stems: ["kvet", "ruz", "jasmin", "floral"] },
+    { id: "zazvor",     label: "Zázvor",     stems: ["zazvor", "koren", "ginger"] },
+    { id: "drevo",      label: "Dřevo",      stems: ["drev", "santal", "sandal", "cedr"] },
+    { id: "pizmo",      label: "Pižmo",      stems: ["pizm", "musk"] },
+    // --- atmosféra ---
+    { id: "italie",     label: "Itálie",     stems: ["ital", "amalf", "sicil", "capri", "toskan", "neapol", "benat", "milan"] },
+    { id: "more",       label: "Moře",       stems: ["more", "pobrez", "plaz", "dovolen", "pristav", "vln"] },
+    { id: "leto",       label: "Léto",       stems: ["leto", "letn", "slun"] },
+    { id: "afera",      label: "Aféra",      stems: ["afer", "affair", "romanek", "milenec", "nevera", "skandal", "laska", "romant", "flirt", "vasniv"] },
+    // --- jméno ---
+    { id: "roman",      label: "Román",      stems: ["roman", "kniha", "knizk", "spisovat", "novela", "literat", "pribeh", "cten"] },
+    { id: "goethe",     label: "Goethe",     stems: ["goethe", "gete", "mignon", "basen", "basnik"] },
     { id: "notino",     label: "Notino",     stems: ["notin"] },
     { id: "novellista", label: "Novellista", stems: ["novellist", "novelist"] },
   ],
@@ -46,7 +58,7 @@ periodMinutes: 24 * 60,
   // Jedna nápověda na periodu, v tomhle pořadí. Počet nápověd = délka hry.
   clues: [
     "kůže", "fancy", "citron", "kapky", "nos", "svěží",
-    "Itálie", "aféra", "Amalfi", "spisovatel", "Notino",
+    "Itálie", "aféra", "Amalfi", "spisovatel", "Notino", "Mignon",
   ],
 };
 
