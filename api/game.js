@@ -15,8 +15,8 @@ const PUZZLE = {
   //
   //   TESTOVÁNÍ:     startTime: "auto", periodMinutes: 1
   //   OSTRÝ PROVOZ:  startTime: "2026-12-14T07:00:00+01:00", periodMinutes: 24 * 60
-  startTime: "auto",
-  periodMinutes: 1,
+ startTime: "2026-12-14T07:00:00+01:00",
+periodMinutes: 24 * 60,
 
   maxAttemptsPerPeriod: 3,
 
