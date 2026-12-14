@@ -18,7 +18,7 @@ const PUZZLE = {
   startTime: "2026-12-13T07:00:00+01:00",
   periodMinutes: 24 * 60,
 
-  maxAttemptsPerPeriod: 3,
+  maxAttemptsPerPeriod: 15,
 
   // Výhra: tip obsahuje některou frázi, nebo se od ní liší max. o 2 překlepy
   answer: {
